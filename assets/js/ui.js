@@ -1,12 +1,13 @@
 /* =========================================================
-   الواجهة: أيقونات، أدوات، هيدر، تذييل، موجّه، حركة
+   الواجهة — أيقونات، أدوات، هيكل «المجلة»، موجّه، حركة
    ========================================================= */
 
 (function () {
   "use strict";
 
   const D = window.MQData;
-  const FAV_KEY = "mq_favs_v2";
+  const FAV_KEY = "mq_favs_v3";
+  const RM = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- أيقونات ---------- */
   const ICONS = {
@@ -92,10 +93,13 @@
     return Array.from(seen);
   }
 
+  /* تطبيع عربي: همزات وألف مقصورة وتاء مربوطة وتشكيل */
   function norm(s) {
     return String(s || "")
       .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
-      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+      .replace(/ى/g, "ي").replace(/ة/g, "ه")
       .replace(/\s+/g, " ").trim().toLowerCase();
   }
 
@@ -132,67 +136,20 @@
     toastTimer = setTimeout(() => el.classList.remove("is-on"), 3000);
   }
 
-  /* ---------- بطاقات ---------- */
-  function projectCard(p, i) {
-    const c = catOf(p.cat);
-    const fav = Favs.has(p.id) ? " is-on" : "";
-    const cover = p.cover || "assets/img/placeholder.jpg";
-    return (
-      '<article class="card" data-reveal style="--d:' + ((i || 0) % 6) + '">' +
-        '<div class="card-media">' +
-          '<a href="#/project/' + attr(p.id) + '" aria-label="' + attr(p.name) + '"><img src="' + attr(cover) + '" alt="' + attr(p.name) + '" loading="lazy" /></a>' +
-          (c ? '<a class="card-tag" href="#/category/' + attr(c.slug) + '">' + esc(c.name) + "</a>" : "") +
-          '<button class="card-fav' + fav + '" type="button" data-fav="' + attr(p.id) + '" aria-label="حفظ في المفضلة" aria-pressed="' + (fav ? "true" : "false") + '">' + icon("heart") + "</button>" +
-          (p.city ? '<span class="card-city">' + icon("pin") + esc(p.city) + "</span>" : "") +
-        "</div>" +
-        '<div class="card-body">' +
-          "<h3><a href=\"#/project/" + attr(p.id) + '">' + esc(p.name) + "</a></h3>" +
-          (p.owner ? '<span class="card-owner">' + esc(p.owner) + "</span>" : "") +
-          '<p class="card-desc">' + esc(p.description || "") + "</p>" +
-          '<div class="card-foot">' +
-            '<span class="card-price">' + (p.price ? "<b>" + esc(p.price) + "</b>" : "السعر عند التواصل") + "</span>" +
-            '<a class="card-more" href="#/project/' + attr(p.id) + '">التفاصيل' + icon("arrow") + "</a>" +
-          "</div>" +
-        "</div>" +
-      "</article>"
-    );
-  }
-
-  function catCard(c, i) {
-    return (
-      '<a class="cat-card" href="#/category/' + attr(c.slug) + '" data-reveal style="--d:' + ((i || 0) % 6) + '">' +
-        "<i>" + icon(c.icon) + "</i>" +
-        "<h3>" + esc(c.name) + "</h3>" +
-        "<p>" + esc(c.subtitle || "") + "</p>" +
-        '<span class="cnt">' + digits(countCat(c.id)) + " مشروع</span>" +
-      "</a>"
-    );
-  }
-
-  function emptyState(title, text, action) {
-    return (
-      '<div class="empty">' +
-        "<i>" + icon("search") + "</i>" +
-        "<h3>" + esc(title) + "</h3>" +
-        "<p>" + esc(text) + "</p>" +
-        (action || "") +
-      "</div>"
-    );
-  }
-
-  /* ---------- الهيدر والتذييل ---------- */
+  /* ---------- الهيكل: الفهرس والتذييل ---------- */
   function paintChrome() {
     const s = settings();
+
     const wa = document.getElementById("waFloat");
     if (wa) wa.href = waLink(s.whatsapp || "967734442479", "السلام عليكم، أرغب بالاستفسار عن منصة " + (s.brand || "المهرة قريب") + ".");
 
     const foot = document.getElementById("foot");
     if (foot) {
       foot.innerHTML =
-        '<div class="shell">' +
+        '<div class="wrap">' +
           '<div class="foot-grid">' +
             "<div>" +
-              '<div class="foot-brand"><img src="assets/img/logo-192.png" alt="" width="44" height="44" />' +
+              '<div class="foot-brand"><img src="assets/img/logo-192.png" alt="" width="42" height="42" />' +
                 "<div><b>" + esc(s.brandFull || "منصة المهرة قريب") + "</b><span>" + esc(s.tagline || "من المهرة لأهلها") + "</span></div></div>" +
               "<p>منصة محلية تجمع مشاريع وخدمات المهرة في مكان واحد، وتقرّب أصحاب المشاريع من عملائهم في الغيضة وبقية مدن المحافظة.</p>" +
               '<div class="socials">' +
@@ -201,20 +158,20 @@
                 '<a href="https://www.snapchat.com/add/' + attr(s.snapchat || "") + '" target="_blank" rel="noopener" aria-label="سناب شات">' + icon("snapchat") + "</a>" +
               "</div>" +
             "</div>" +
-            '<div><h4>تصفح</h4><ul>' +
+            "<div><h4>تصفح</h4><ul>" +
               '<li><a href="#/">الرئيسية</a></li><li><a href="#/categories">التصنيفات</a></li>' +
               '<li><a href="#/projects">المشاريع</a></li><li><a href="#/favorites">المفضلة</a></li>' +
               '<li><a href="#/search">البحث</a></li></ul></div>' +
-            '<div><h4>تصنيفات</h4><ul>' +
+            "<div><h4>تصنيفات</h4><ul>" +
               activeCats().slice(0, 6).map((c) => '<li><a href="#/category/' + attr(c.slug) + '">' + esc(c.name) + "</a></li>").join("") +
             "</ul></div>" +
-            '<div><h4>تواصل</h4><ul>' +
+            "<div><h4>تواصل</h4><ul>" +
               '<li><a href="' + attr(waLink(s.whatsapp)) + '" target="_blank" rel="noopener">واتساب: ' + esc(s.phone || "") + "</a></li>" +
               '<li><a href="https://www.instagram.com/' + attr(s.instagram || "") + '" target="_blank" rel="noopener">إنستغرام: ' + esc(s.instagram || "") + "</a></li>" +
               '<li><a href="#/join">إضافة مشروع</a></li>' +
               '<li><a href="#/admin">لوحة الإدارة</a></li></ul></div>' +
           "</div>" +
-          '<div class="foot-bottom"><span>&copy; ' + new Date().getFullYear() + " " + esc(s.brandFull || "منصة المهرة قريب") + " — جميع الحقوق محفوظة.</span><span>صُنع بعناية في المهرة.</span></div>" +
+          '<div class="foot-bottom"><span>&copy; ' + new Date().getFullYear() + " " + esc(s.brandFull || "منصة المهرة قريب") + " · جميع الحقوق محفوظة.</span><span>صُنع بعناية في المهرة.</span></div>" +
         "</div>";
     }
 
@@ -222,8 +179,9 @@
     if (dn) {
       dn.innerHTML = [
         ["#/", "الرئيسية", "home"], ["#/categories", "التصنيفات", "categories"],
-        ["#/projects", "المشاريع", "projects"], ["#/services", "خدماتنا", "services"],
-        ["#/about", "عن المنصة", "about"], ["#/favorites", "المفضلة", "favorites"]
+        ["#/projects", "المشاريع", "projects"], ["#/services", "الخدمات", "services"],
+        ["#/about", "عن المنصة", "about"], ["#/favorites", "المفضلة", "favorites"],
+        ["#/search", "البحث", "search"]
       ].map(([href, label, key]) => '<a href="' + href + '" data-nav="' + key + '">' + label + icon("chevron") + "</a>").join("");
     }
     paintFavDot();
@@ -239,7 +197,7 @@
   let io = null;
   function observe(root) {
     const items = (root || document).querySelectorAll("[data-reveal]:not(.is-in)");
-    if (!("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window) || RM()) {
       items.forEach((el) => el.classList.add("is-in"));
       return;
     }
@@ -248,7 +206,7 @@
         entries.forEach((e) => {
           if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
         });
-      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
     }
     items.forEach((el) => io.observe(el));
   }
@@ -258,9 +216,10 @@
       if (el.dataset.done) return;
       el.dataset.done = "1";
       const target = Number(el.dataset.count || 0);
+      if (RM()) { el.textContent = digits(target); return; }
       const t0 = performance.now();
       const step = (now) => {
-        const t = Math.min(1, (now - t0) / 1200);
+        const t = Math.min(1, (now - t0) / 1100);
         el.textContent = digits(Math.round(target * (1 - Math.pow(1 - t, 3))));
         if (t < 1) requestAnimationFrame(step);
       };
@@ -268,30 +227,114 @@
     });
   }
 
-  function cardSpotlight() {
-    document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest && e.target.closest(".card");
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
-      card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
-    }, { passive: true });
+  /* ---------- صورة تتبع المؤشر (حاسوب فقط) ---------- */
+  function peek(root) {
+    const box = document.getElementById("peek");
+    if (!box || RM()) return;
+    const img = box.querySelector("img");
+    const scope = root || document;
+    if (window.matchMedia("(hover:none)").matches) return;
+
+    scope.querySelectorAll(".entry[data-peek]").forEach((row) => {
+      if (row.dataset.peekBound) return;
+      row.dataset.peekBound = "1";
+      row.addEventListener("pointerenter", (e) => {
+        const src = row.getAttribute("data-peek");
+        if (!src) return;
+        img.src = src;
+        box.classList.add("is-on");
+        move(e);
+      });
+      row.addEventListener("pointermove", move, { passive: true });
+      row.addEventListener("pointerleave", () => box.classList.remove("is-on"));
+    });
+
+    function move(e) {
+      const pad = 24;
+      const w = box.offsetWidth, h = box.offsetHeight;
+      let x = e.clientX - w / 2 - 40;
+      let y = e.clientY - h / 2;
+      x = Math.max(pad + w / 2, Math.min(window.innerWidth - w / 2 - pad, x));
+      y = Math.max(pad + h / 2, Math.min(window.innerHeight - h / 2 - pad, y));
+      box.style.left = x + "px";
+      box.style.top = y + "px";
+    }
   }
 
-  function parallax() {
-    const tiles = document.querySelectorAll(".hero-tile");
-    if (!tiles.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = null;
-    window.addEventListener("scroll", () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        tiles.forEach((t, i) => {
-          const depth = (i + 1) * 0.06;
-          t.style.transform = "translate3d(0," + (y * depth) + "px,0)";
-        });
-        raf = null;
-      });
+  /* ---------- عارض الصور بملء الشاشة ---------- */
+  let lbItems = [], lbIndex = 0;
+
+  function lbPaint() {
+    const stage = document.getElementById("lbStage");
+    const count = document.getElementById("lbCount");
+    if (!stage) return;
+    stage.innerHTML = lbItems.map((src, i) =>
+      '<div class="lb-slide"><img src="' + attr(src) + '" alt="صورة ' + (i + 1) + '"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + " /></div>"
+    ).join("");
+    if (count) count.textContent = digits(lbIndex + 1) + " / " + digits(lbItems.length);
+  }
+
+  function lbOpen(items, index) {
+    const box = document.getElementById("lightbox");
+    const stage = document.getElementById("lbStage");
+    if (!box || !stage || !items.length) return;
+    lbItems = items.slice();
+    lbIndex = Math.max(0, Math.min(items.length - 1, index || 0));
+    lbPaint();
+    box.hidden = false;
+    box.classList.add("is-on");
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      stage.scrollLeft = (lbIndex * stage.clientWidth) * (document.dir === "rtl" ? -1 : 1);
+      if (document.dir === "rtl") stage.scrollLeft = -(lbIndex * stage.clientWidth);
+    });
+    bindDrag(stage);
+  }
+
+  function lbClose() {
+    const box = document.getElementById("lightbox");
+    if (!box) return;
+    box.classList.remove("is-on");
+    box.hidden = true;
+    document.body.style.overflow = "";
+    const stage = document.getElementById("lbStage");
+    if (stage) stage.innerHTML = "";
+  }
+
+  function lbStep(dir) {
+    const stage = document.getElementById("lbStage");
+    if (!stage || !lbItems.length) return;
+    lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+    const sign = document.dir === "rtl" ? -1 : 1;
+    stage.scrollTo({ left: sign * lbIndex * stage.clientWidth, behavior: "smooth" });
+    const count = document.getElementById("lbCount");
+    if (count) count.textContent = digits(lbIndex + 1) + " / " + digits(lbItems.length);
+  }
+
+  function bindDrag(stage) {
+    if (stage.dataset.dragBound) return;
+    stage.dataset.dragBound = "1";
+    let down = false, startX = 0, startLeft = 0;
+    stage.addEventListener("pointerdown", (e) => {
+      down = true; startX = e.clientX; startLeft = stage.scrollLeft;
+      stage.classList.add("dragging");
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      stage.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    const end = () => { down = false; stage.classList.remove("dragging"); };
+    stage.addEventListener("pointerup", end);
+    stage.addEventListener("pointercancel", end);
+    stage.addEventListener("pointerleave", end);
+    stage.addEventListener("scroll", () => {
+      if (!stage.clientWidth) return;
+      const idx = Math.round(Math.abs(stage.scrollLeft) / stage.clientWidth);
+      if (idx !== lbIndex && idx >= 0 && idx < lbItems.length) {
+        lbIndex = idx;
+        const count = document.getElementById("lbCount");
+        if (count) count.textContent = digits(lbIndex + 1) + " / " + digits(lbItems.length);
+      }
     }, { passive: true });
   }
 
@@ -314,7 +357,7 @@
     favorites: "المفضلة", services: "اطلب خدمة", about: "عن المنصة", join: "أضف مشروعك", admin: "لوحة الإدارة"
   };
 
-  function render() {
+  function paint() {
     const r = parse();
     const app = document.getElementById("app");
     if (!app) return;
@@ -336,14 +379,14 @@
         case "services": html = P.services(); break;
         case "about": html = P.about(); break;
         case "join": html = P.join(); break;
-        case "admin": html = A.render ? A.render() : ""; break;
+        case "admin": html = '<div class="wrap admin-page">' + (A.render ? A.render() : "") + "</div>"; break;
         default: html = P.notFound();
       }
     } catch (e) {
-      html = '<div class="shell" style="padding:120px 0"><div class="empty"><h3>حدث خطأ</h3><p>' + esc(e.message) + "</p></div></div>";
+      html = '<div class="wrap" style="padding:120px 0"><div class="empty-j"><h3>حدث خطأ</h3><p>' + esc(e.message) + "</p></div></div>";
     }
 
-    app.innerHTML = '<div class="page-enter">' + html + "</div>";
+    app.innerHTML = html;
     setActive(navKey);
     closeDrawer();
     if (r.name === "project") {
@@ -356,15 +399,21 @@
     if (r.name === "admin" && A.after) A.after();
     observe(app);
     counters(app);
+    peek(app);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  function go(hash) {
-    if (document.startViewTransition) {
-      document.startViewTransition(() => { location.hash = hash; });
+  function render() {
+    if (document.startViewTransition && !RM()) {
+      document.startViewTransition(() => { paint(); });
     } else {
-      location.hash = hash;
+      paint();
     }
+  }
+
+  function go(hash) {
+    if (hash === location.hash) { paint(); return; }
+    location.hash = hash;
   }
 
   /* ---------- الدرج ---------- */
@@ -395,15 +444,30 @@
       fav.classList.toggle("is-on", on);
       fav.classList.add("pop");
       fav.setAttribute("aria-pressed", on ? "true" : "false");
+      const label = fav.querySelector("span");
+      if (label) label.textContent = on ? (fav.classList.contains("btn-j") ? "محفوظ في المفضلة" : "محفوظ") : (fav.classList.contains("btn-j") ? "حفظ في المفضلة" : "حفظ");
       setTimeout(() => fav.classList.remove("pop"), 460);
       toast(on ? "أُضيف إلى المفضلة" : "أُزيل من المفضلة");
       if (parse().name === "favorites") render();
       return;
     }
+
+    const shot = e.target.closest("[data-shot]");
+    if (shot) {
+      e.preventDefault();
+      const wrapEl = shot.closest("[data-gallery]");
+      const all = wrapEl ? Array.from(wrapEl.querySelectorAll("[data-shot]")).map((b) => b.getAttribute("data-src")) : [];
+      lbOpen(all, Number(shot.getAttribute("data-shot")) || 0);
+      return;
+    }
+
     const act = e.target.closest("[data-act]");
     if (act) {
       const a = act.getAttribute("data-act");
       if (a === "close-drawer") { closeDrawer(); return; }
+      if (a === "lb-close") { lbClose(); return; }
+      if (a === "lb-prev") { lbStep(-1); return; }
+      if (a === "lb-next") { lbStep(1); return; }
       if (a === "dismiss-notice") {
         const n = document.getElementById("notice");
         if (n) n.hidden = true;
@@ -411,21 +475,27 @@
         return;
       }
     }
+
     if (e.target.closest("#burger")) { openDrawer(); return; }
+
     const link = e.target.closest('a[href^="#/"]');
-    if (link && !e.metaKey && !e.ctrlKey) {
-      // انتقال سلس عبر View Transitions
+    if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
       e.preventDefault();
       go(link.getAttribute("href"));
     }
   });
 
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
-
-  window.addEventListener("scroll", () => {
-    const m = document.getElementById("masthead");
-    if (m) m.classList.toggle("is-scrolled", window.scrollY > 10);
-  }, { passive: true });
+  document.addEventListener("keydown", (e) => {
+    const box = document.getElementById("lightbox");
+    const open = box && box.classList.contains("is-on");
+    if (e.key === "Escape") {
+      if (open) lbClose(); else closeDrawer();
+      return;
+    }
+    if (!open) return;
+    if (e.key === "ArrowLeft") lbStep(document.dir === "rtl" ? 1 : -1);
+    if (e.key === "ArrowRight") lbStep(document.dir === "rtl" ? -1 : 1);
+  });
 
   window.addEventListener("hashchange", render);
 
@@ -442,15 +512,16 @@
         n.hidden = false;
       }
     }
-    render();
-    cardSpotlight();
-    parallax();
+    paint();
   }
 
   window.MQ = {
-    icon, esc, attr, digits, waLink, toast, go,
+    icon, esc, attr, digits, waLink, toast, go, render,
     settings, cats, projects, catOf, catBySlug, projectOf, countCat, activeCats, emptyCats, cities, norm,
-    projectCard, catCard, emptyState, Favs, render, observe, counters, paintChrome, paintFavDot
+    emptyState: function (title, text, action) {
+      return '<div class="empty-j"><h3>' + esc(title) + "</h3><p>" + esc(text) + "</p>" + (action || "") + "</div>";
+    },
+    Favs, observe, counters, peek, paintChrome, paintFavDot, lbOpen, lbClose
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
