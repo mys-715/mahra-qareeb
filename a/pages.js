@@ -24,14 +24,11 @@
     return p.replace("../assets/img/p/", "../assets/img/webp/").replace(/\.(jpe?g|png)$/i, ".webp");
   }
 
-  function fig(path, alt, cls) {
+  function fig(path, alt, eager) {
     const w = webpOf(path);
-    const src = P(path) || "../assets/img/placeholder.jpg";
-    const inner = '<img src="' + M().attr(src) + '" alt="' + M().attr(alt || "") + '" loading="lazy" decoding="async"' +
-      (cls && cls.eager ? ' fetchpriority="high"' : "") + " />";
-    return w
-      ? '<picture><source type="image/webp" srcset="' + M().attr(w) + '" />' + inner + "</picture>"
-      : inner;
+    const src = w || P(path) || "../assets/img/placeholder.jpg";
+    return '<img src="' + M().attr(src) + '" alt="' + M().attr(alt || "") + '"' +
+      (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" />';
   }
 
   function photos() {

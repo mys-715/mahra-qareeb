@@ -24,10 +24,9 @@
   }
   function fig(path, alt, eager) {
     const w = webpOf(path);
-    const src = P(path) || "../assets/img/placeholder.jpg";
-    const inner = '<img src="' + M().attr(src) + '" alt="' + M().attr(alt || "") + '"' +
+    const src = w || P(path) || "../assets/img/placeholder.jpg";
+    return '<img src="' + M().attr(src) + '" alt="' + M().attr(alt || "") + '"' +
       (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" />';
-    return w ? '<picture><source type="image/webp" srcset="' + M().attr(w) + '" />' + inner + "</picture>" : inner;
   }
 
   function waMsg(p) {
