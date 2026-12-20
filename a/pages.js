@@ -124,7 +124,7 @@
         '<div class="hero-media">' + fig(heroShot(), "من مشاريع المهرة", { eager: true }) + "</div>" +
         '<div class="hero-scrim"></div>' +
         '<div class="wrap hero-copy">' +
-          '<div class="orn orn--start orn--light" style="margin-bottom:18px" aria-hidden="true"></div>' +
+          '<div class="orn orn--start orn--light" style="margin-bottom:18px" aria-hidden="true"><span>𐩣𐩠𐩧𐩩</span></div>' +
           '<p class="kicker">منصة محلية من المهرة لأهلها</p>' +
           '<h1 class="t-display">كل مشاريع المهرة<br />قريبة منك</h1>' +
           '<p class="t-lead">فساتين وأعراس، حلويات وكيك، تصوير وتصميم، توصيل ومندوبات. مشاريع أهل المهرة في مكان واحد، وتواصل مباشر مع صاحب المشروع بضغطة واحدة.</p>' +
@@ -140,7 +140,7 @@
         "</div>" +
       "</section>" +
 
-      '<div class="wrap" style="padding-block:clamp(22px,3vw,34px)"><div class="orn orn--center" aria-hidden="true"></div></div>' +
+      '<div class="wrap" style="padding-block:clamp(22px,3vw,34px)"><div class="orn orn--center" aria-hidden="true"><span>𐩣𐩠𐩧𐩩</span></div></div>' +
 
       '<section class="sec" style="padding-top:0"><div class="wrap">' +
         '<div class="sec-head" data-reveal>' +
