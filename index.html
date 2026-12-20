@@ -3,131 +3,58 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#f6f1e7" />
-<title>منصة المهرة قريب | من المهرة لأهلها</title>
-<meta name="description" content="منصة المهرة قريب: مشاريع وخدمات المهرة في مكان واحد. تصفح التصنيفات، اكتشف المشاريع، وتواصل مع أصحابها مباشرة عبر واتساب." />
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="ar_YE" />
-<meta property="og:site_name" content="منصة المهرة قريب" />
-<meta property="og:title" content="منصة المهرة قريب | من المهرة لأهلها" />
-<meta property="og:description" content="كل مشاريع المهرة وخدماتها في منصة واحدة، وتواصل مباشر مع أصحابها." />
-<meta property="og:image" content="assets/img/logo-512.png" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://*.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'" />
-<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>المهرة قريب · نسختان للمعاينة</title>
+<meta name="robots" content="noindex" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="assets/img/logo-192.png" />
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preconnect" href="https://ppawwzzopejrdwvbmdyc.supabase.co" />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/base.css?v=20" />
-<link rel="stylesheet" href="assets/css/components.css?v=20" />
-<link rel="stylesheet" href="assets/css/admin.css?v=20" />
-<link rel="stylesheet" href="assets/css/journal.css?v=20" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--paper:#f8f3e9;--ink:#2a0a16;--gold:#a97c2f;--rule:rgba(42,10,22,.16)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:24px}
+  .box{max-width:860px;width:100%}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .brand img{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule)}
+  .brand b{font-family:Amiri,serif;font-size:1.35rem;display:block;line-height:1.2}
+  .brand span{font-size:.72rem;letter-spacing:.12em;color:#8a7176}
+  h1{font-family:Amiri,serif;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.35;margin:0 0 10px}
+  p.lead{color:#4d3338;margin:0 0 28px;max-width:52ch;line-height:1.9}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  a.card{display:block;border:1px solid var(--rule);padding:22px;text-decoration:none;color:inherit;transition:.25s;background:#fff}
+  a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .n{font-family:Amiri,serif;color:var(--gold);font-size:.9rem;letter-spacing:.1em}
+  .t{font-family:Amiri,serif;font-size:1.5rem;margin:6px 0 8px}
+  .d{font-size:.85rem;color:#6b565b;line-height:1.85}
+  .go{margin-top:16px;font-size:.8rem;color:var(--gold)}
+  .foot{margin-top:26px;font-size:.74rem;color:#8a7176;border-top:1px solid var(--rule);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
 </head>
 <body>
-
-<div class="notice" id="notice" hidden>
-  <div class="notice-inner">
-    <span id="noticeText">نسخة معاينة</span>
-    <a href="#/admin">لوحة الإدارة</a>
-    <button type="button" data-act="dismiss-notice" aria-label="إغلاق">&times;</button>
+<div class="box">
+  <div class="brand">
+    <img src="assets/img/logo-192.png" alt="شعار المهرة قريب" />
+    <div><b>المهرة قريب</b><span>نسختان للمعاينة</span></div>
   </div>
-</div>
-
-<aside class="rail" id="rail">
-  <a class="rail-logo" href="#/" aria-label="منصة المهرة قريب">
-    <img src="assets/img/logo-192.png" alt="شعار منصة المهرة قريب" width="44" height="44" />
-  </a>
-  <nav class="rail-nav" id="railNav" aria-label="التنقل الرئيسي">
-    <a href="#/" data-nav="home">الرئيسية</a>
-    <a href="#/categories" data-nav="categories">التصنيفات</a>
-    <a href="#/projects" data-nav="projects">المشاريع</a>
-    <a href="#/services" data-nav="services">الخدمات</a>
-    <a href="#/about" data-nav="about">المنصة</a>
-  </nav>
-  <div class="rail-foot">
-    <a class="rail-ico" href="#/search" aria-label="البحث">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+  <h1>اختر النسخة</h1>
+  <p class="lead">النسختان تعملان على نفس البيانات ولوحة الإدارة نفسها، وكل واحدة مبنية بفكرة تصميم مختلفة تمامًا.</p>
+  <div class="grid">
+    <a class="card" href="a/">
+      <div class="n">أ</div>
+      <div class="t">المجلة المهريّة</div>
+      <div class="d">اتجاه تحريري: فهرس جانبي ثابت، عنوان بخط Amiri، قائمة مرقّمة بالصور، ولمسات من التراث المهري (خط المسند، نقوش الأبواب، الورق العاجي) على ألوان الهوية: العنابي والذهبي.</div>
+      <div class="go">افتح النسخة أ ←</div>
     </a>
-    <a class="rail-ico" href="#/favorites" aria-label="المفضلة">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>
-      <span class="dot" id="favDot" hidden>0</span>
-    </a>
-    <a class="rail-add" href="#/join" aria-label="أضف مشروعك">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <a class="card" href="b/">
+      <div class="n">ب</div>
+      <div class="t">الفهرس</div>
+      <div class="d">دليل بيانات لا مجلة صور: عمود تحكم ثابت، جدول صفوف كثيف قابل للتصفية، لوحة معاينة، طبوغرافيا وثائقية بلا زخرفة، وتنقل بالكيبورد.</div>
+      <div class="go">افتح النسخة ب ←</div>
     </a>
   </div>
-</aside>
-
-<header class="topbar">
-  <a class="topbar-brand" href="#/">
-    <img src="assets/img/logo-192.png" alt="شعار منصة المهرة قريب" width="34" height="34" />
-    <span><b>المهرة قريب</b><span>من المهرة لأهلها</span></span>
-  </a>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="topbar-add" href="#/join">أضف مشروعك</a>
-    <button class="topbar-btn" id="burger" type="button" aria-label="القائمة" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-  </div>
-</header>
-
-<div class="drawer" id="drawer" hidden>
-  <div class="drawer-scrim" data-act="close-drawer"></div>
-  <div class="drawer-panel" role="dialog" aria-label="قائمة التنقل">
-    <div class="drawer-head">
-      <b style="font-family:var(--f-display);font-size:1.15rem">القائمة</b>
-      <button class="icon-btn" type="button" data-act="close-drawer" aria-label="إغلاق">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div id="drawerNav"></div>
-    <div class="drawer-foot">
-      <a class="btn-j btn-j--gold btn-j--block" href="#/join">أضف مشروعك</a>
-      <a class="btn-j btn-j--block" href="#/admin" style="margin-top:10px">لوحة الإدارة</a>
-    </div>
+  <div class="foot">
+    <span>لوحة الإدارة: <a href="a/#/admin" style="color:inherit">أ</a> · <a href="b/#/admin" style="color:inherit">ب</a></span>
+    <span>البيانات: Supabase · الصور: WebP</span>
   </div>
 </div>
-
-<main id="app" tabindex="-1"></main>
-
-<footer class="foot-j" id="foot"></footer>
-
-<a class="wa-fab" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-4a8.4 8.4 0 1 1 15.4-4.4z"/><path d="M9.2 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .5a6 6 0 0 0 2.7 2.3c.2.1.4.1.5 0l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.4a1.9 1.9 0 0 1-1.4 1.9 3.5 3.5 0 0 1-2.4-.4 10 10 0 0 1-4.4-4.1 3.6 3.6 0 0 1-.6-2.1c0-.6.3-1.1.6-1.4z"/></svg>
-  <span>واتساب</span>
-</a>
-
-<div class="peek" id="peek" aria-hidden="true"><img alt="" /></div>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عارض صور المشروع" hidden>
-  <div class="lb-bar">
-    <span id="lbTitle">صور المشروع</span>
-    <div style="display:flex;gap:8px">
-      <button type="button" data-act="lb-prev" aria-label="السابق">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-      <button type="button" data-act="lb-next" aria-label="التالي">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-      </button>
-      <button type="button" data-act="lb-close" aria-label="إغلاق">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="lb-stage" id="lbStage"></div>
-  <div class="lb-count" id="lbCount"></div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/js/config.js?v=20"></script>
-<script src="assets/js/snapshot.js?v=20"></script>
-<script src="assets/js/api.js?v=20"></script>
-<script src="assets/js/ui.js?v=20"></script>
-<script src="assets/js/pages.js?v=20"></script>
-<script src="assets/js/admin.js?v=20"></script>
 </body>
 </html>

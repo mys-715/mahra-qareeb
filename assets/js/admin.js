@@ -64,7 +64,7 @@
         '<div class="table-wrap"><table><thead><tr><th>المشروع</th><th>التصنيف</th><th>المدينة</th></tr></thead><tbody>' +
           projects.slice(0, 6).map((p) => {
             const c = M().catOf(p.cat);
-            return '<tr><td><div class="row"><img src="' + M().attr(p.cover || "assets/img/placeholder.jpg") + '" alt="" /><div><b>' + M().esc(p.name) + "</b><small>" + M().esc(p.owner || "") + "</small></div></div></td>" +
+            return '<tr><td><div class="row"><img src="' + M().attr(M().img(p.cover || "assets/img/placeholder.jpg")) + '" alt="" /><div><b>' + M().esc(p.name) + "</b><small>" + M().esc(p.owner || "") + "</small></div></div></td>" +
               "<td>" + M().esc(c ? c.name : "—") + "</td><td>" + M().esc(p.city || "—") + "</td></tr>";
           }).join("") +
         "</tbody></table></div>" +
@@ -99,7 +99,7 @@
   function projectRow(p) {
     const c = M().catOf(p.cat);
     return '<tr data-id="' + M().attr(p.id) + '" data-name="' + M().attr(p.name) + '" data-cat="' + M().attr(p.cat || 0) + '">' +
-      '<td><div class="row"><img src="' + M().attr(p.cover || "assets/img/placeholder.jpg") + '" alt="" loading="lazy" /><div><b>' + M().esc(p.name) + "</b><small>" + M().esc(p.owner || "—") + "</small></div></div></td>" +
+      '<td><div class="row"><img src="' + M().attr(M().img(p.cover || "assets/img/placeholder.jpg")) + '" alt="" loading="lazy" /><div><b>' + M().esc(p.name) + "</b><small>" + M().esc(p.owner || "—") + "</small></div></div></td>" +
       "<td>" + (c ? M().esc(c.name) : '<span class="tag-pill">بلا تصنيف</span>') + "</td>" +
       "<td>" + M().esc(p.city || "—") + "</td>" +
       '<td dir="ltr" style="font-size:0.75rem">' + M().esc(p.whatsapp || "—") + "</td>" +

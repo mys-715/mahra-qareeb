@@ -72,6 +72,14 @@
     return String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
   }
 
+  window.MQ_ASSET_PREFIX = window.MQ_ASSET_PREFIX || "";
+  function imgSrc(u) {
+    if (!u) return "";
+    if (/^(https?:|blob:|data:)/i.test(u)) return u;
+    const pre = window.MQ_ASSET_PREFIX || "";
+    return pre && u.indexOf(pre) !== 0 ? pre + u : u;
+  }
+
   function waLink(number, text) {
     const n = String(number || "").replace(/[^0-9]/g, "");
     return "https://wa.me/" + n + (text ? "?text=" + encodeURIComponent(text) : "");
@@ -516,7 +524,7 @@
   }
 
   window.MQ = {
-    icon, esc, attr, digits, waLink, toast, go, render,
+    icon, esc, attr, digits, waLink, img: imgSrc, toast, go, render,
     settings, cats, projects, catOf, catBySlug, projectOf, countCat, activeCats, emptyCats, cities, norm,
     emptyState: function (title, text, action) {
       return '<div class="empty-j"><h3>' + esc(title) + "</h3><p>" + esc(text) + "</p>" + (action || "") + "</div>";
