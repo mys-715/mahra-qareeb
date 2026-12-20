@@ -365,3 +365,9 @@ a{color:inherit;text-decoration:none}
 .hero.lattice:before{opacity:.07;z-index:1}
 .hero.grain:after{opacity:.07;z-index:1}
 .hero .hero-copy,.hero .hero-media,.hero .hero-scrim{z-index:2}
+
+@media (max-width:759px){
+  .hero{min-height:clamp(430px,88svh,720px)}
+  .hero-scrim{background:linear-gradient(180deg,rgba(20,5,10,.70) 0%,rgba(20,5,10,.52) 30%,rgba(20,5,10,.95) 100%)}
+  .hero-copy .t-lead{color:rgba(248,243,233,.9)}
+}

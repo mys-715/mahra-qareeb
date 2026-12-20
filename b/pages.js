@@ -50,9 +50,7 @@
         '<span class="tnum">' + M().digits(String(i + 1).padStart(2, "0")) + "</span>" +
         '<div class="tname"><a href="#/project/' + M().attr(p.id) + '">' + M().esc(p.name) + "</a><small>" +
           [c ? c.name : "", p.price || ""].filter(Boolean).map((x) => M().esc(x)).join(" · ") + "</small></div>" +
-        '<span class="tcat">' + M().esc(c ? c.name : "-") + "</span>" +
-        '<span class="tcity">' + M().esc(p.city || "-") + "</span>" +
-        '<span class="towner">' + M().esc(p.owner || "-") + "</span>" +
+        '<div class="tmeta"><span class="tcat">' + M().esc(c ? c.name : "-") + '</span><span class="tcity">' + M().esc(p.city || "-") + '</span><span class="towner">' + M().esc(p.owner || "-") + "</span></div>" +
         '<div class="tact">' +
           '<button class="tico' + (saved ? " is-on" : "") + '" type="button" data-fav="' + M().attr(p.id) + '" aria-pressed="' + (saved ? "true" : "false") + '" aria-label="حفظ">' + M().icon("heart") + "</button>" +
           (p.whatsapp ? '<a class="tico" href="' + M().attr(M().waLink(p.whatsapp, waMsg(p))) + '" target="_blank" rel="noopener" aria-label="واتساب">' + M().icon("whatsapp") + "</a>" : "") +
@@ -67,7 +65,7 @@
       return '<div class="empty-b"><h3>لا نتائج في هذا النطاق</h3><p>غيّر التصنيف أو المدينة، أو ابحث باسم المشروع.</p><a class="btn-b" href="#/projects">كل المشاريع</a></div>';
     }
     return (
-      '<div class="thead"><span>#</span><span>المشروع</span><span>التصنيف</span><span>المدينة</span><span>صاحب المشروع</span><span></span></div>' +
+      '<div class="thead"><span>#</span><span>المشروع</span><span>التصنيف · المدينة · صاحب المشروع</span><span></span></div>' +
       '<div data-rows>' + items.map(row).join("") + "</div>"
     );
   }
