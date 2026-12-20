@@ -57,10 +57,10 @@
   /* ---------- hero ---------- */
   .hero{position:relative;height:min(84vh,760px);min-height:520px;overflow:hidden;background:#241a16}
   .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    filter:saturate(.92) contrast(1.02);transform:scale(1.06);animation:drift 22s ease-out forwards}
+    filter:grayscale(.55) brightness(.46) contrast(1.08) saturate(.7);transform:scale(1.06);animation:drift 22s ease-out forwards}
   @keyframes drift{to{transform:scale(1)}}
   .hero:after{content:"";position:absolute;inset:0;
-    background:linear-gradient(to top,rgba(12,8,7,.86) 6%,rgba(12,8,7,.34) 46%,rgba(12,8,7,.12) 74%,rgba(12,8,7,.42) 100%)}
+    background:linear-gradient(to top,rgba(10,6,8,.94) 4%,rgba(20,10,14,.72) 42%,rgba(26,12,16,.45) 72%,rgba(10,6,8,.7) 100%)}
   .hero-in{
     position:absolute;inset:auto 0 0 0;z-index:2;color:#f7f2e8;
     padding:0 clamp(18px,4vw,54px) clamp(26px,4vw,46px);
@@ -73,7 +73,7 @@
   h1{
     font-family:var(--f-display);font-weight:700;margin:0;
     font-size:clamp(2.5rem,7.2vw,6.4rem);line-height:.92;letter-spacing:-.01em;
-    text-wrap:balance;max-width:15ch;
+    text-wrap:balance;max-width:15ch;text-shadow:0 2px 34px rgba(0,0,0,.45);
   }
   h1 em{font-style:normal;color:#e8c987}
   .hero-deck{
