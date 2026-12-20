@@ -123,10 +123,11 @@
     const total = all.length;
 
     return (
-      '<section class="hero">' +
+      '<section class="hero grain lattice">' +
         '<div class="hero-media">' + fig(heroShot(), "من مشاريع المهرة", { eager: true }) + "</div>" +
         '<div class="hero-scrim"></div>' +
         '<div class="wrap hero-copy">' +
+          '<div class="orn orn--start orn--light" style="margin-bottom:18px" aria-hidden="true"></div>' +
           '<p class="kicker">منصة محلية من المهرة لأهلها</p>' +
           '<h1 class="t-display">كل مشاريع المهرة<br />قريبة منك</h1>' +
           '<p class="t-lead">فساتين وأعراس، حلويات وكيك، تصوير وتصميم، توصيل ومندوبات. مشاريع أهل المهرة في مكان واحد، وتواصل مباشر مع صاحب المشروع بضغطة واحدة.</p>' +
